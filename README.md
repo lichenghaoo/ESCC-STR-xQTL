@@ -13,14 +13,14 @@ This repository contains custom R scripts for reproducing manuscript figures fro
 ```text
 .
 |-- README.md
-|-- ESCC-STR-xQTL_code.R
+|-- ESCC-STR-xQTL_code.v1
 `-- outputs/                        # created when running the scripts
 ```
 
 Current main script:
 
 ```text
-ESCC-STR-xQTL_code.R
+ESCC-STR-xQTL_code.v1
 ```
 
 The script contains R code used to reproduce the manuscript figures from processed CSV input files. The input file names are specified in the `read.csv()` calls in the script.
@@ -108,7 +108,7 @@ outputs/
 
 ## Reproducing manuscript figures
 
-The R script is organized by manuscript figure sections. To reproduce a specific figure panel, locate the corresponding section in `ESCC-STR-xQTL_code.R`, ensure that the required processed CSV input files are available, and run the relevant code block.
+The R script is organized by manuscript figure sections. To reproduce a specific figure panel, locate the corresponding section in `ESCC-STR-xQTL_code.v1`, ensure that the required processed CSV input files are available, and run the relevant code block.
 
 
 ## License
