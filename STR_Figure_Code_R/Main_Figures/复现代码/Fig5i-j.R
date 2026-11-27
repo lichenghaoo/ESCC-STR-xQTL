@@ -1,4 +1,3 @@
-# Pearson's chi-squared test on the two-by-two count table, without continuity correction.
 plot_clinical <- function(file, categories, colors, title, outfile) {
   dat <- read.csv(file, fileEncoding = "UTF-8")
   dat$group <- factor(dat$group, levels = c("STR-Ref", "STR-Exp"))
@@ -32,13 +31,9 @@ plot_clinical <- function(file, categories, colors, title, outfile) {
          bty = "n", xpd = NA, x.intersp = 0.45, y.intersp = 1.1, cex = 0.80)
 }
 dir.create("PDF", showWarnings = FALSE)
-checks <- file.path("PDF", "按数据核对")
-dir.create(checks, showWarnings = FALSE)
 node_categories <- c("Metastasis", "No Metastasis")
 node_colors <- c("#487DB2", "#DEEBF7")
 plot_clinical("Fig5i_淋巴结.csv", node_categories, node_colors, "Lymph-node status",
               "PDF/Fig5i.pdf")
-plot_clinical("Fig5i_淋巴结.csv", node_categories, node_colors, "Lymph-node status",
-              file.path(checks, "Fig5i_按人数计算.pdf"))
 plot_clinical("Fig5j_TNM分期.csv", c("III/IV", "I/II"), c("#826BA2", "#B5A8CA"),
               "TNM stage", "PDF/Fig5j.pdf")

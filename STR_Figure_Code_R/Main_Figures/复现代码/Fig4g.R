@@ -1,5 +1,4 @@
 # Fig4g SERPINB5 名义P与PIP区域图
-# 上轨：INT及协变量模型的QTL pval_nominal；下轨：原始表型、无协变量的旧PIP。
 dir.create("PDF", showWarnings = FALSE)
 
 library(ggplot2)

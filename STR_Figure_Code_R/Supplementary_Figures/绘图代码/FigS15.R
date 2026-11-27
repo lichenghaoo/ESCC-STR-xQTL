@@ -33,7 +33,6 @@ local({
     plot_data,
     aes(x = QTL_type, y = go_id)
   ) +
-    # 没有富集数据的位置画灰色圆点
     geom_point(
       data = plot_data %>% filter(is.na(logP)),
       color = "#E0E0E0",
@@ -41,7 +40,6 @@ local({
       shape = 16
     ) +
     
-    # 有富集结果的位置画气泡
     geom_point(
       data = plot_data %>% filter(is.finite(logP)),
       aes(
@@ -130,7 +128,6 @@ local({
 
 ## FigS15c
 local({
-# Data contain one enrichment odds ratio, confidence interval and one-sided nominal P per row.
 plot_immune_forest <- function(d, outfile, guide = rep(1, 3)) {
   cells <- c("CD4+ T cell", "CD8+ T cell", "NK-T cell")
   qt <- c("aQTL", "eQTL", "sQTL", "mQTL")

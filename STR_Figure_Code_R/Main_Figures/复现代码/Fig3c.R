@@ -1,4 +1,3 @@
-# Data contain one enrichment odds ratio, confidence interval and one-sided nominal P per row.
 plot_immune_forest <- function(d, outfile, guide = rep(1, 3)) {
   cells <- c("CD4+ T cell", "CD8+ T cell", "NK-T cell")
   qt <- c("aQTL", "eQTL", "sQTL", "mQTL")
@@ -44,9 +43,5 @@ plot_immune_forest <- function(d, outfile, guide = rep(1, 3)) {
 }
 
 dir.create("PDF", showWarnings = FALSE)
-checks <- file.path("PDF", "按数据核对")
-dir.create(checks, showWarnings = FALSE)
 data <- read.csv("Fig3c_免疫细胞富集.csv", fileEncoding = "UTF-8")
-# Use the OR = 1 null reference in all three panels.
 plot_immune_forest(data, "PDF/Fig3c.pdf")
-plot_immune_forest(data, file.path(checks, "Fig3c_OR1参考线.pdf"))

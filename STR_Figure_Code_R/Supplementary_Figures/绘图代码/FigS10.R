@@ -17,7 +17,6 @@ local({
     parts <- lapply(seq_along(labs),function(i){
       v <- values[[j]][[i]]
       mu <- mean(v)
-      # The archived SNP-only plotting protocol specifies bw=0.1 and adjust=1.5.
       kernel <- if(j==1) geom_density(fill=cols[i],colour=cols[i],alpha=.62,bw=.1,adjust=1.5,linewidth=.45) else
         geom_density(fill=cols[i],colour=cols[i],alpha=.55,linewidth=.4)
       g <- ggplot(data.frame(v),aes(v))+kernel+

@@ -1,4 +1,4 @@
-# Fig4h 精细定位后距离富集 直接使用已保存的平滑曲线。
+# Fig4h 精细定位后距离富集
 dir.create("PDF", showWarnings = FALSE)
 
 labs <- c("APA", "Expression", "Splicing", "Methylation")

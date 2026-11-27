@@ -1,4 +1,4 @@
-# Fig5c ABHD11-AS1表达；沿用11月3日的箱线和散点画法。
+# Fig5c ABHD11-AS1表达
 dir.create("PDF", showWarnings = FALSE)
 pts <- read.csv("Fig5c_ABHD11_AS1表达_表达散点.csv")
 bs <- boxplot(pts$plot_value ~ factor(pts$NCOPYsum, levels = 19:23), plot = FALSE)

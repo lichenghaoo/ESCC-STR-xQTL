@@ -23,7 +23,6 @@ local({
   cr$cohort <- factor(labels[cr$cohort], levels = names(cols))
   hl$cohort <- factor(labels[hl$cohort], levels = names(cols))
 
-  # Each cohort uses its own final EnsembleTR CR80 locus set.
   p1 <- ggplot(s, aes(cohort, callable / 1e5, colour = cohort)) +
     geom_boxplot(width = 0.5, outlier.shape = NA, linewidth = 0.45) +
     geom_point(position = position_jitter(width = 0.13, height = 0, seed = 20260920),
@@ -71,7 +70,6 @@ local({
     poly_range <- range(s$called_at_polymorphic_loci) / 1e5
     full_poly <- p3 + coord_cartesian(ylim = poly_range) + labs(subtitle = NULL)
 
-    # Each EAS mark uses the median and quartiles of the 155 individuals in one draw.
     subset_poly <- ggplot(escc, aes(x, called_at_polymorphic_loci / 1e5,
                                     colour = cohort, group = cohort)) +
       geom_boxplot(width = 0.5, outlier.shape = NA, linewidth = 0.45) +

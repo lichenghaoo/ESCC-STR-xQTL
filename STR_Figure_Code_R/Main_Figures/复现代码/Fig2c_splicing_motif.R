@@ -1,7 +1,6 @@
 library(ggplot2)
 library(grid)
 dir.create("PDF", showWarnings = FALSE)
-# 读取已选定的motif
 motif <- read.csv("Fig2c_motif_selected_display_top5.csv", check.names = FALSE)
 sSTR_motif_OR_results_top10 <- motif[motif$modality == "splicing", ]
 sSTR_motif_OR_results_top10$Motif <- factor(sSTR_motif_OR_results_top10$category, levels = sSTR_motif_OR_results_top10$category)

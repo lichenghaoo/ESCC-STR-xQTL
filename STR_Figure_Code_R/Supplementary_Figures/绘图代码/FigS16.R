@@ -2,7 +2,6 @@
 local({
   library(ggplot2)
 
-  # 沿用原来按免疫关键词筛选的示例。
   plotdata <- read_plot("FigS16a_GO气泡图.csv")
 
   plotdata$QTL_type <- factor(plotdata$QTL_type, levels = c("aQTL", "eQTL", "sQTL", "mQTL"))
@@ -16,13 +15,12 @@ local({
    axis.text.x=element_text(size=12,colour='black'),axis.text.y=element_text(size=7.8,colour='black'),
    axis.ticks=element_blank(),panel.grid=element_blank(),aspect.ratio=1.85,
    panel.border=element_rect(colour='black',fill=NA,linewidth=.5),
-   plot.title=element_text(size=12,hjust=.5),plot.subtitle=element_text(size=8.5,hjust=.5,colour='grey30'),
+   plot.title=element_text(size=12,hjust=.5),
    plot.tag=element_text(size=18),plot.tag.position=c(0,1),
    legend.title=element_text(size=9),legend.text=element_text(size=9),
    legend.spacing.y=grid::unit(2,'mm'),plot.margin=margin(5,5,3,5))+
    labs(x=NULL,y=NULL,colour='-log10(P)',size='-log10(P)',
-   title='GO Biological Processes across Non STR-xQTL',
-   subtitle='Immune-keyword-selected examples',tag='a')
+   title='GO Biological Processes across Non STR-xQTL')
 
   # 保存图片
   ggsave("FigS16a_GO筛选示例.pdf", plot = p, width = 11, height = 7, device = cairo_pdf, bg = "white")
@@ -80,8 +78,7 @@ local({
   }
   p <- wrap_plots(plots,ncol=2,guides='collect')+
    plot_annotation(title='CNV frequency in STR-xQTL-associated genes',
-    subtitle='663-patient cohort: symmetric +/-0.2 thresholds applied to FACETS log2 ratios',
-    tag_levels='a',theme=theme(plot.title=element_text(size=20,face='bold'),plot.subtitle=element_text(size=13)))
+    tag_levels='a',theme=theme(plot.title=element_text(size=20,face='bold')))
 
   # 保存图片
   ggsave("FigS16c_CNV四类合图.pdf", plot = p, width = 18, height = 12, device = cairo_pdf, bg = "white")

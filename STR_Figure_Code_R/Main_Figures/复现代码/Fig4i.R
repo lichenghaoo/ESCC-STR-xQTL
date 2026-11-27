@@ -1,9 +1,7 @@
 library(dplyr)
 library(ggplot2)
 
-# ====================================================
-# 1. 读取最终画图数据
-# ====================================================
+
 dir.create("PDF", showWarnings = FALSE)
 
 plot_data <- read.csv(
@@ -12,13 +10,8 @@ plot_data <- read.csv(
   na.strings = "NA"
 )
 
-# ====================================================
-# 2. 恢复原来的 GO 和 QTL 排序
-# ====================================================
-
 qtl_order <- c("aQTL", "eQTL", "sQTL", "mQTL")
 
-# GO terms follow their first appearance in the results table.
 go_info <- distinct(plot_data, go_id, GO_label)
 
 selected_go_ids <- as.character(go_info$go_id)
@@ -42,9 +35,7 @@ plot_data <- plot_data %>%
     )
   )
 
-# ====================================================
-# 3. 绘制 GO bubble plot
-# ====================================================
+
 
 p_go <- ggplot(
   plot_data,

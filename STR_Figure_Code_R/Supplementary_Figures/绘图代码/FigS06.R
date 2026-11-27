@@ -19,10 +19,8 @@ local({
   di$cohort <- factor(labels[di$cohort], levels = names(cols))
   dh$cohort <- factor(labels[dh$cohort], levels = names(cols))
 
-  # CR80 loci; each complete diploid genotype contributes two observed alleles.
   di$fraction <- di$n / ave(di$n, di$cohort, di$period, FUN = sum)
   di$direction <- factor(di$direction, levels = c("Shorter", "Reference length", "Longer"))
-  # The panel heading pools allele counts over motif lengths before taking percentages.
   cohort_title <- vapply(names(labels), function(key) {
     rows <- di[di$cohort == labels[[key]], ]
     pct <- function(direction) 100 * sum(rows$n[rows$direction == direction]) / sum(rows$n)

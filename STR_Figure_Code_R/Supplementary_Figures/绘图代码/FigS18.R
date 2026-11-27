@@ -1,6 +1,5 @@
 ## FigS18b
 local({
-  # FigS18b FUT6 剪接箱线与散点 原始剪接比例；原PPT的log10标签已修正。
   library(ggplot2)
   d <- read_plot("FigS18b_FUT6箱线散点.csv")
   g <- do.call(rbind, lapply(sort(unique(d$NCOPYsum)), function(dosage) {
@@ -34,7 +33,6 @@ local({
 
 ## FigS18c
 local({
-  # FigS18c FUT6 名义P与PIP区域图
   library(ggplot2)
   d <- read_plot("FigS18c_FUT6区域关联.csv")
 
@@ -70,7 +68,6 @@ local({
 
 ## FigS18e
 local({
-  # FigS18e ANKRD61 甲基化箱线与散点
   library(ggplot2)
   d <- read_plot("FigS18e_ANKRD61箱线散点.csv")
   g <- do.call(rbind, lapply(sort(unique(d$NCOPYsum)), function(dosage) {
@@ -104,7 +101,6 @@ local({
 
 ## FigS18f
 local({
-  # FigS18f ANKRD61 名义P与PIP区域图
   library(ggplot2)
   d <- read_plot("FigS18f_ANKRD61区域关联.csv")
 
@@ -140,7 +136,6 @@ local({
 
 ## FigS18g
 local({
-  # FigS18g 癌旁距离分布 使用现存癌旁距离缓存；表达中位线与PPT尚未完全对齐。
   TITLE <- "Distance to STRs before fine-mapping (Normal)"
   LETTER <- "g"
   OUTFILE <- "FigS18g.pdf"
@@ -183,7 +178,6 @@ local({
 
 ## FigS18h
 local({
-  # FigS18h 肿瘤距离分布 使用已保存的肿瘤距离密度和中位线。
   TITLE <- "Distance to STRs before fine-mapping (Tumor)"
   LETTER <- "h"
   OUTFILE <- "FigS18h.pdf"

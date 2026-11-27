@@ -1,7 +1,6 @@
 library(ggplot2)
 library(grid)
 dir.create("PDF", showWarnings = FALSE)
-# 读取已选定的motif
 motif <- read.csv("Fig2c_motif_selected_display_top5.csv", check.names = FALSE)
 mSTR_motif_or_results_top10 <- motif[motif$modality == "methylation", ]
 mSTR_motif_or_results_top10$Motif <- factor(mSTR_motif_or_results_top10$category, levels = mSTR_motif_or_results_top10$category)

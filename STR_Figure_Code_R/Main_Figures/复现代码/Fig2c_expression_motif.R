@@ -1,7 +1,7 @@
 library(ggplot2)
 library(grid)
 dir.create("PDF", showWarnings = FALSE)
-# 读取已选定的motif
+
 motif <- read.csv("Fig2c_motif_selected_display_top5.csv", check.names = FALSE)
 eSTR_motif_or_results_top10 <- motif[motif$modality == "expression", ]
 eSTR_motif_or_results_top10$Motif <- factor(eSTR_motif_or_results_top10$category, levels = eSTR_motif_or_results_top10$category)

@@ -1,5 +1,3 @@
-# VennDiagram orders the 15 exclusive regions by their positions in the diagram.
-# Each input row is one disjoint combination such as "aSTR & eSTR".
 venn_counts <- function(data, types, ...) {
   members <- strsplit(data$sets, " & ", fixed = TRUE)
   regions <- list(3L, c(3,4), 4L, c(1,3), c(1,3,4), 1:4, c(2,3,4),
@@ -15,8 +13,6 @@ venn_counts <- function(data, types, ...) {
 
 
 plot_ternary <- function(panel) {
-  # Draw on the simplex: complete mediation at left, colocalization at top,
-  # partial mediation at right. The three displayed coordinates are closed to 1.
   library(ggplot2)
   coords <- function(d){
     total <- d$complete+d$colocal+d$partial

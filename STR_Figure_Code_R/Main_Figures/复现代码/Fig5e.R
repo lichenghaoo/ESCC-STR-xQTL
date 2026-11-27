@@ -1,7 +1,7 @@
-# Fig5e 共定位；沿用10月31日的ggplot散点主体，原脚本此图编号为d。
+# Fig5e 共定位
 library(ggplot2)
 dir.create("PDF", showWarnings = FALSE)
-d <- read.csv("Fig5e_ABHD11_AS1共定位_698个共享SNP.csv")
+d <- read.csv("Fig5e_ABHD11_AS1共定位共享SNP.csv")
 s <- read.csv("Fig5e_ABHD11_AS1共定位_共定位统计.csv")
 d$lead <- d$variant_id == s$GWAS_lead_variant
 lead <- d[d$lead, ]

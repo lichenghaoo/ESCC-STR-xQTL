@@ -11,7 +11,6 @@ themesmall <- theme(axis.text = element_text(colour = "black", size = 10),
                     legend.text = element_text(size = 9), legend.title = element_text(size = 9))
 data$phenotype <- factor(data$phenotype, levels = names(cols))
 trend$phenotype <- factor(trend$phenotype, levels = names(cols))
-# 使用已经保存的回归系数绘制直线
 line_data <- trend[rep(seq_len(nrow(trend)), each = 80), ]
 line_data$length <- rep(seq(2, 6, length.out = 80), nrow(trend))
 line_data$OR <- line_data$intercept + line_data$slope * line_data$length

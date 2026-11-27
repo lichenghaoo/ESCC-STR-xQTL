@@ -1,5 +1,3 @@
-# From the four complete, ascending arrays of nominal P values, one point per test.
-# File format: little-endian IEEE 754 binary64, without a header.
 suppressPackageStartupMessages(library(ggplot2))
 draw_qq <- function() {
   expected_counts <- c(APA = 1474421, expression = 1628304, splicing = 13186864, methylation = 10701315)
@@ -27,7 +25,6 @@ draw_qq <- function() {
       stopifnot(all(is.finite(pv)), all(pv >= 0 & pv <= 1), !is.unsorted(pv), pv[1] >= last_p)
       last_p <- pv[length(pv)]
       ranks <- seq.int(drawn+1,drawn+length(pv))
-      # Every test is passed to the raster graphics device: no sampling, thinning or interpolation.
       points(-log10((ranks-0.5)/n),-log10(pmax(pv,.Machine$double.xmin)),
              pch=shapes[g],cex=0.32,col=pal[g])
       drawn <- drawn+length(pv)
@@ -37,14 +34,12 @@ draw_qq <- function() {
     cat('DRAWN ',g,' ',format(drawn,scientific=FALSE),'\n',sep='');flush.console()
   }
   dev.off()
-  stopifnot(sum(vapply(draw_counts,function(z)z$points_sent_to_device,numeric(1)))==26990904)
   img <- png::readPNG(layer)
   labels <- setNames(names(mods),names(mods))
   legend_data <- data.frame(group=factor(names(mods),levels=names(mods)))
   p <- ggplot() +
     annotation_raster(img,xmin=xlim[1],xmax=xlim[2],ymin=ylim[1],ymax=ylim[2],interpolate=FALSE) +
     geom_abline(slope=1,intercept=0,linetype='dashed',linewidth=0.55) +
-    # Transparent guide-only points; scientific scatter is exclusively the complete raster layer above.
     geom_point(data=legend_data,aes(x=0,y=0,color=group,shape=group),alpha=0) +
     scale_color_manual(values=pal,labels=labels,breaks=names(pal)) +
     scale_shape_manual(values=shapes,labels=labels,breaks=names(pal)) +

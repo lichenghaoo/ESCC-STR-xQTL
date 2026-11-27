@@ -8,9 +8,7 @@ four_phenotype_h2$phenotype <- factor(
   four_phenotype_h2$phenotype,
   levels = c("APA", "Gene", "Splicing", "CpG")
 )
-# ============================================================
-# 4. 计算每组平均值、中位数和数量
-# ============================================================
+
 mean_h2_phenotype <- four_phenotype_h2 %>%
   group_by(phenotype) %>%
   summarise(
@@ -23,18 +21,13 @@ mean_h2_phenotype <- four_phenotype_h2 %>%
   )
 
 print(mean_h2_phenotype)
-# ============================================================
-# 5. 四种分子表型的配色
-# ============================================================
 h2_colors <- c(
   "APA"      = "#F1C0BE",
   "Gene"     = "#ACBEDC",
   "Splicing" = "#DEAAD4",
   "CpG"      = "#F1C89A"
 )
-# ============================================================
-# 6. 绘制遗传力密度分布图
-# ============================================================
+
 p <- ggplot(
   four_phenotype_h2,
   aes(x = h2, fill = phenotype, color = phenotype)
@@ -47,7 +40,6 @@ p <- ggplot(
     linewidth = 0.8
   ) +
   
-  # 各组遗传力均值（虚线）
   geom_vline(
     data = mean_h2_phenotype,
     aes(

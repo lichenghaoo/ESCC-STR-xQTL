@@ -50,7 +50,6 @@ local({
       pv <- readBin(con,what='double',n=250000,size=8,endian='little')
       if(!length(pv)) break
       ranks <- seq.int(drawn+1,drawn+length(pv))
-      # Every test is passed to the raster graphics device: no sampling, thinning or interpolation.
       points(-log10((ranks-0.5)/n),-log10(pmax(pv,.Machine$double.xmin)),
              pch=shapes[g],cex=0.32,col=pal[g])
       drawn <- drawn+length(pv)
@@ -68,7 +67,6 @@ local({
   p <- ggplot() +
     annotation_raster(img,xmin=xlim[1],xmax=xlim[2],ymin=ylim[1],ymax=ylim[2],interpolate=FALSE) +
     geom_abline(slope=1,intercept=0,linetype='dashed',linewidth=0.55) +
-    # Transparent guide-only points; scientific scatter is exclusively the complete raster layer above.
     geom_point(data=legend_data,aes(x=0,y=0,color=group,shape=group),alpha=0) +
     scale_color_manual(values=pal,labels=labels,breaks=names(pal)) +
     scale_shape_manual(values=shapes,labels=labels,breaks=names(pal)) +
